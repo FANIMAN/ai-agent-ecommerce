@@ -53,3 +53,4 @@ Thumbs.db
 # Git
 # =========================
 .commit-history/
+commit.sh
