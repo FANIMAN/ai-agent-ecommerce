@@ -1,21 +1,37 @@
 <template>
-    <div class="bg-white p-4 rounded shadow">
-      <h2 class="text-xl font-semibold mb-2">Alerts</h2>
-      <ul class="list-disc list-inside text-gray-700">
-        <li v-for="alert in alerts" :key="alert">{{ alert }}</li>
-        <li v-if="alerts.length === 0" class="text-gray-400">No alerts</li>
-
-        <div class="bg-gray-50 p-4 rounded h-96 overflow-auto">
-        <pre class="whitespace-pre-wrap text-gray-800">{{ summary }}</pre>
-        </div>
-
+    <div class="bg-white p-5 rounded-lg shadow">
+      <h2 class="text-xl font-semibold mb-3 text-gray-800">Alerts</h2>
+  
+      <ul v-if="alerts.length" class="space-y-2">
+        <li
+          v-for="alert in alerts"
+          :key="alert"
+          :class="alertClass(alert)"
+          class="p-2 rounded text-sm font-medium"
+        >
+          {{ alert }}
+        </li>
       </ul>
+  
+      <p v-else class="text-gray-400 text-sm">No alerts 🎉</p>
     </div>
   </template>
   
   <script>
   export default {
-    props: { alerts: Array },
+    props: {
+      alerts: {
+        type: Array,
+        default: () => [],
+      },
+    },
+    methods: {
+      alertClass(alert) {
+        if (alert.includes("Delayed")) return "bg-red-50 text-red-700";
+        if (alert.includes("Low stock")) return "bg-orange-50 text-orange-700";
+        return "bg-gray-50 text-gray-700";
+      },
+    },
   };
   </script>
   
